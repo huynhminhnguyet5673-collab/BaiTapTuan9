@@ -1,0 +1,59 @@
+﻿@model Ltweb09_ThongTinHangHoa.Models.SACH
+@{
+    ViewBag.Title = "SuaSach";
+}
+
+<h2>HIỆU CHỈNH HÀNG HÓA</h2>
+@using (Html.BeginForm("SuaSach", "DanhSachMuc", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.MaSach, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10" style="font-size:18px; padding:5px 0;">
+            @Model.MaSach
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.TenSach, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.TextBoxFor(m => m.TenSach, new { @class = "form-control" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.Label("Mô tả", htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <textarea name="MoTa" class="form-control">@Model.MoTa</textarea>
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.Label("Ảnh bìa", htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <input type="file" name="fileUpload" />
+            <br />
+            <img src="@Url.Content("~/Hinhanhsanpham/" + Model.AnhBia)" width="120px" />
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.Label("Chủ đề", htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.DropDownList("MaCD", null, "-- Chọn chủ đề --", new { @class = "form-control" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.Label("Nhà xuất bản", htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.DropDownList("MaNXB", null, "-- Chọn NXB --", new { @class = "form-control" })
+        </div>
+    </div>
+
+    <div class="form-group mt-3">
+        <input type="submit" value="Lưu thay đổi" class="btn btn-primary" />
+    </div>
+}

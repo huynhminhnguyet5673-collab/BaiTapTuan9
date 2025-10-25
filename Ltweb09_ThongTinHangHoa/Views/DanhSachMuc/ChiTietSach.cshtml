@@ -1,0 +1,16 @@
+﻿@model Ltweb09_ThongTinHangHoa.Models.SACH
+@{
+    ViewBag.Title = "ChiTietSach";
+}
+
+<h2>Chi tiết sách</h2>
+
+<!-- Hiển thị giá bán -->
+<p>Giá bán: @String.Format("{0:0,0}", Model.GiaBan) VND</p>
+
+<!-- Hiển thị ảnh bìa -->
+<p><img src="@Url.Content("~/Hinhanhsanpham/" + Model.AnhBia)" width="120" alt="Ảnh bìa" /></p>
+
+<!-- Hiển thị ngày cập nhật -->
+<p>Ngày cập nhật: @String.Format("{0:dd/MM/yyyy}", Model.NgayCapNhat)</p>
+

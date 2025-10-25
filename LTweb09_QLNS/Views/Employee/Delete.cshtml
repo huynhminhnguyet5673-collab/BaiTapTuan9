@@ -1,0 +1,17 @@
+﻿@model LTweb09_QLNS.Models.tblEmloyee
+@{
+    ViewBag.Title = "Delete";
+}
+
+<h2>Delete</h2>
+<h2>Xóa nhân viên</h2>
+
+<h4>Bạn có chắc muốn xóa nhân viên <b>@Model.Name</b>?</h4>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.Id)
+    <input type="submit" value="Xóa" class="btn btn-danger" />
+    @Html.ActionLink("Hủy", "Index", null, new { @class = "btn btn-secondary" })
+}

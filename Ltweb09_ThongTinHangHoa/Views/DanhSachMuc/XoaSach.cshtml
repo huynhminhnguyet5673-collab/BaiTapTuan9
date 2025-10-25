@@ -1,0 +1,18 @@
+﻿@model Ltweb09_ThongTinHangHoa.Models.SACH
+@{
+    ViewBag.Title = "XoaSach";
+}
+
+
+<h2>XoaSach</h2>
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div class"form-actions no-color">
+        <input type="submit" value="Xóa" class="ntn btn-default" />|@Html.ActionLink("TRỞ VỀ", "SACH")
+
+    </div>
+}
+
+
+

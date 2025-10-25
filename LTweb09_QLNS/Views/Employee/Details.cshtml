@@ -1,0 +1,20 @@
+﻿@model LTweb09_QLNS.Models.tblEmployee
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<h2>Chi tiết nhân viên</h2>
+
+<div>
+    <p><strong>Tên:</strong> @Model.Name</p>
+    <p><strong>Giới tính:</strong> @Model.Gender</p>
+    <p><strong>Thành phố:</strong> @Model.City</p>
+    <p><strong>Khoa/Phòng:</strong> @Model.tblDeparment?.Name</p>
+</div>
+
+<p>
+    @Html.ActionLink("Sửa", "Edit", new { id = Model.Id }, new { @class = "btn btn-warning" }) |
+    @Html.ActionLink("Trở lại", "Index", null, new { @class = "btn btn-secondary" })
+</p>

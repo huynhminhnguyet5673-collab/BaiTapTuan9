@@ -1,0 +1,49 @@
+﻿@model Ltweb09_ThongTinHangHoa.Models.SACH
+@{
+    ViewBag.Title = "ThemMoi";
+}
+
+<h2>Thêm Mới Sách</h2>
+
+@using (Html.BeginForm("ThemMoiSach", "DanhSachMuc", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+    <div>
+        <label>Tên sách</label>
+        @Html.TextBoxFor(n => n.TenSach, new { @class = "form-control" })
+    </div>
+
+    <div>
+        <label>Chủ đề</label>
+        @Html.DropDownList("MaCD", null, "-- Chọn chủ đề --", new { @class = "form-control" })
+    </div>
+
+    <div>
+        <label>Nhà xuất bản</label>
+        @Html.DropDownList("MaNXB", null, "-- Chọn NXB --", new { @class = "form-control" })
+    </div>
+
+    <div>
+        <label>Giá bán</label>
+        @Html.TextBoxFor(n => n.GiaBan, new { @class = "form-control" })
+    </div>
+
+    <div>
+        <label>Ảnh bìa</label>
+        <input type="file" name="fileUpload" />
+    </div>
+
+    <div>
+        <label>Mô tả</label>
+        @Html.TextAreaFor(n => n.MoTa, new { @class = "form-control", rows = 4 })
+    </div>
+
+    <input type="submit" value="Thêm mới sách" class="btn btn-primary" />
+}
+
+<div>
+    @Html.ActionLink("← Quay lại danh sách", "Index", null, new { @class = "btn btn-secondary" })
+</div>
+
